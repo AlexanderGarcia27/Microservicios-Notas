@@ -7,7 +7,7 @@ services:
     startCommand: cd usuarios-service && npm start
     envVars:
       - key: MONGODB_URI
-        value: mongodb+srv://2022231:<db_password>@cluesterapiutsh.zg9cc.mongodb.net/notasdb?retryWrites=true&w=majority&appName=cluesterAPIUTSH
+        value: mongodb+srv://2022231:Alexander270102@cluesterapiutsh.zg9cc.mongodb.net/notasdb?retryWrites=true&w=majority&appName=cluesterAPIUTSH
       - key: NODE_ENV
         value: production
       - key: PORT
@@ -21,7 +21,7 @@ services:
     startCommand: cd notas-service && npm start
     envVars:
       - key: MONGODB_URI
-        value: mongodb+srv://2022231:<db_password>@cluesterapiutsh.zg9cc.mongodb.net/notasdb?retryWrites=true&w=majority&appName=cluesterAPIUTSH
+        value: mongodb+srv://2022231:Alexander270102@cluesterapiutsh.zg9cc.mongodb.net/notasdb?retryWrites=true&w=majority&appName=cluesterAPIUTSH
       - key: NODE_ENV
         value: production
       - key: PORT

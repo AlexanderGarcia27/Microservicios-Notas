@@ -23,7 +23,7 @@ Sistema de microservicios para gestión de notas con arquitectura distribuida.
 ### Variables de entorno requeridas:
 
 ```bash
-MONGODB_URI=mongodb+srv://2022231:<db_password>@cluesterapiutsh.zg9cc.mongodb.net/notasdb?retryWrites=true&w=majority&appName=cluesterAPIUTSH
+MONGODB_URI=mongodb+srv://2022231:Alexander270102@cluesterapiutsh.zg9cc.mongodb.net/notasdb?retryWrites=true&w=majority&appName=cluesterAPIUTSH
 NODE_ENV=production
 PORT=3000  # Para usuarios-service
 PORT=3001  # Para notas-service  
