@@ -1,0 +1,40 @@
+services:
+  # Usuarios Service
+  - type: web
+    name: usuarios-service
+    env: node
+    buildCommand: cd usuarios-service && npm install
+    startCommand: cd usuarios-service && npm start
+    envVars:
+      - key: MONGODB_URI
+        value: mongodb+srv://2022231:<db_password>@cluesterapiutsh.zg9cc.mongodb.net/notasdb?retryWrites=true&w=majority&appName=cluesterAPIUTSH
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+
+  # Notas Service  
+  - type: web
+    name: notas-service
+    env: node
+    buildCommand: cd notas-service && npm install
+    startCommand: cd notas-service && npm start
+    envVars:
+      - key: MONGODB_URI
+        value: mongodb+srv://2022231:<db_password>@cluesterapiutsh.zg9cc.mongodb.net/notasdb?retryWrites=true&w=majority&appName=cluesterAPIUTSH
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3001
+
+  # Frontend Dashboard
+  - type: web
+    name: frontend-dashboard
+    env: node
+    buildCommand: cd frontend && npm install && npm run build
+    startCommand: cd frontend && npm run preview -- --host 0.0.0.0 --port 3002
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3002

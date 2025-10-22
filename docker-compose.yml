@@ -1,0 +1,34 @@
+version: "3.8"
+services:
+  usuarios-service:
+    build: ./usuarios-service
+    ports:
+      - "3000:3000"
+    depends_on:
+      - mongo
+
+  notas-service:
+    build: ./notas-service
+    ports:
+      - "3001:3001"
+    depends_on:
+      - mongo
+
+  frontend-dashboard:
+    build: ./frontend
+    ports:
+      - "3002:3002"
+    depends_on:
+      - usuarios-service
+      - notas-service
+
+  mongo:
+    image: mongo:6
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
