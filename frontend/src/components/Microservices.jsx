@@ -35,6 +35,7 @@ import {
   FileTextOutlined
 } from '@ant-design/icons';
 import axios from 'axios';
+import apiConfig from '../config/api';
 
 const { Option } = Select;
 const { TextArea } = Input;
@@ -59,7 +60,7 @@ const Microservices = () => {
         id: 'usuarios-service',
         name: 'Usuarios Service',
         description: 'Maneja autenticación y gestión de usuarios',
-        port: 3000,
+        url: apiConfig.usuariosService,
         endpoints: [
           { method: 'POST', path: '/auth/register', description: 'Registrar usuario' },
           { method: 'POST', path: '/auth/login', description: 'Iniciar sesión' }
@@ -70,7 +71,7 @@ const Microservices = () => {
         id: 'notas-service',
         name: 'Notas Service',
         description: 'CRUD de notas de usuarios',
-        port: 3001,
+        url: apiConfig.notasService,
         endpoints: [
           { method: 'GET', path: '/notas', description: 'Listar notas' },
           { method: 'POST', path: '/notas', description: 'Crear nota' },
@@ -88,7 +89,7 @@ const Microservices = () => {
           const startTime = Date.now();
           
           if (service.id === 'notas-service') {
-            const healthUrl = `http://localhost:${service.port}/health`;
+            const healthUrl = `${service.url}/health`;
             await axios.get(healthUrl, { timeout: 5000 });
             const responseTime = Date.now() - startTime;
             
@@ -105,7 +106,7 @@ const Microservices = () => {
             };
           } else if (service.id === 'usuarios-service') {
             // Para usuarios-service, usamos el endpoint de health check
-            const healthUrl = `http://localhost:${service.port}/health`;
+            const healthUrl = `${service.url}/health`;
             await axios.get(healthUrl, { timeout: 5000 });
             const responseTime = Date.now() - startTime;
             
@@ -122,7 +123,7 @@ const Microservices = () => {
             };
           } else {
             // Para frontend
-            const healthUrl = `http://localhost:${service.port}/`;
+            const healthUrl = service.url;
             await axios.get(healthUrl, { timeout: 5000 });
             const responseTime = Date.now() - startTime;
             
@@ -314,7 +315,7 @@ const Microservices = () => {
     setApiLoading(true);
     try {
       if (service.id === 'notas-service') {
-        const response = await axios.get(`http://localhost:${service.port}/health`);
+        const response = await axios.get(`${service.url}/health`);
         setApiResponse({
           status: 'success',
           data: response.data,
@@ -357,7 +358,7 @@ const Microservices = () => {
       if (builtPath.includes(':id') && values.id) {
         builtPath = builtPath.replace(':id', values.id);
       }
-      const url = `http://localhost:${service.port}${builtPath}`;
+      const url = `${service.url}${builtPath}`;
       let response;
 
       if (endpoint.method === 'GET') {

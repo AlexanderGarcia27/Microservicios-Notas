@@ -11,6 +11,7 @@ import {
   UserOutlined
 } from '@ant-design/icons';
 import axios from 'axios';
+import apiConfig from '../config/api';
 
 const Dashboard = () => {
   const [services, setServices] = useState([]);
@@ -28,9 +29,9 @@ const Dashboard = () => {
   // Función para verificar el estado de los servicios
   const checkServicesHealth = async () => {
     const servicesToCheck = [
-      { name: 'usuarios-service', port: 3000 },
-      { name: 'notas-service', port: 3001 },
-      { name: 'frontend-dashboard', port: 3002 }
+      { name: 'usuarios-service', url: apiConfig.usuariosService },
+      { name: 'notas-service', url: apiConfig.notasService },
+      { name: 'frontend-dashboard', url: apiConfig.frontendDashboard }
     ];
 
     const servicesStatus = await Promise.allSettled(
@@ -40,10 +41,10 @@ const Dashboard = () => {
           let healthUrl;
           
           if (service.name === 'notas-service' || service.name === 'usuarios-service') {
-            healthUrl = `http://localhost:${service.port}/health`;
+            healthUrl = `${service.url}/health`;
           } else {
             // Para frontend, intentamos hacer una petición simple
-            healthUrl = `http://localhost:${service.port}/`;
+            healthUrl = service.url;
           }
           
           await axios.get(healthUrl, { timeout: 5000 });
@@ -99,7 +100,7 @@ const Dashboard = () => {
 
     try {
       // Eventos de notas
-      const notasEvents = await axios.get('http://localhost:3001/events?limit=20');
+      const notasEvents = await axios.get(`${apiConfig.notasService}/events?limit=20`);
       notasEvents.data.forEach(ev => {
         const createdAt = new Date(ev.createdAt);
         activities.push({
@@ -113,7 +114,7 @@ const Dashboard = () => {
       });
 
       // Eventos de usuarios
-      const userEvents = await axios.get('http://localhost:3000/events?limit=20');
+      const userEvents = await axios.get(`${apiConfig.usuariosService}/events?limit=20`);
       userEvents.data.forEach(ev => {
         const createdAt = new Date(ev.createdAt);
         activities.push({
